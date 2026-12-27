@@ -30,7 +30,7 @@ export default function ProduktVy({ p, fler, saljare }: Props) {
   function lagg() {
     if (!vald) return setSaknas(true);
     laggTill({ id, namn: p.kort, marke: p.marke, storlek: vald.namn, ore: vald.ore, slug: p.slug, bild: p.bilder[0] });
-    visaPanel("vaska");
+    visaPanel("varukorg");
   }
 
   return (
@@ -49,7 +49,7 @@ export default function ProduktVy({ p, fler, saljare }: Props) {
             ))}
           </fieldset>
           <div className="kopknapp">
-            <button className="knapp" disabled={!finns} onClick={lagg}>{finns ? "Lägg i väskan" : "Slutsåld"}</button>
+            <button className="knapp" disabled={!finns} onClick={lagg}>{finns ? "Lägg i varukorgen" : "Slutsåld"}</button>
             <Spara slug={p.slug} namn={p.namn} />
           </div>
           {rader.length > 0 && <details open><summary>Om varan</summary><ul lang="en">{rader.map((r, i) => <li key={i}>{r}</li>)}</ul></details>}

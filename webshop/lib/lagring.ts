@@ -36,19 +36,19 @@ function lista<T>(nyckel: string, giltig: (v: T) => boolean) {
 /** Namn och pris är en kopia för visning. Kassan använder alltid Haiendos aktuella pris. */
 export type Rad = { id: string; namn: string; marke: string; storlek: string; ore: number; slug: string; bild: string; antal: number };
 
-const vaska = lista<Rad>("lapell-vaska", (r) => typeof r?.id === "string" && r.antal > 0);
+const varukorg = lista<Rad>("lapell-varukorg", (r) => typeof r?.id === "string" && r.antal > 0);
 const sparat = lista<string>("lapell-sparat", (s) => typeof s === "string");
 
-export const useVaska = vaska.use;
+export const useVarukorg = varukorg.use;
 export const useSparat = sparat.use;
 
 export const andraAntal = (id: string, antal: number) =>
-  vaska.spara(vaska.las().flatMap((r) => (r.id !== id ? [r] : antal > 0 ? [{ ...r, antal: Math.min(antal, 10) }] : [])));
+  varukorg.spara(varukorg.las().flatMap((r) => (r.id !== id ? [r] : antal > 0 ? [{ ...r, antal: Math.min(antal, 10) }] : [])));
 
 export function laggTill(vara: Omit<Rad, "antal">) {
-  const finns = vaska.las().find((r) => r.id === vara.id);
+  const finns = varukorg.las().find((r) => r.id === vara.id);
   if (finns) andraAntal(vara.id, finns.antal + 1);
-  else vaska.spara([...vaska.las(), { ...vara, antal: 1 }]);
+  else varukorg.spara([...varukorg.las(), { ...vara, antal: 1 }]);
 }
 
 export const vaxlaSparad = (slug: string) => {
@@ -57,7 +57,7 @@ export const vaxlaSparad = (slug: string) => {
 };
 
 /** Vilken panel som är öppen. */
-export type PanelNamn = "marken" | "sok" | "vaska" | "filter";
+export type PanelNamn = "marken" | "sok" | "varukorg" | "filter";
 let oppen: PanelNamn | null = null;
 const panelLyssnare = new Set<() => void>();
 export const visaPanel = (p: PanelNamn | null) => { oppen = p; panelLyssnare.forEach((f) => f()); };

@@ -1,4 +1,4 @@
-/* Ytan är kavajtyget (bläck), detaljen är fodret (isblått siden). */
+/* Bläck och isblått bär butiken. Märkena får egna dova toner. */
 :root {
   --black: #17181c; --foder: #bfd3f2; --ruta: #f2f2f0; --linje: #dcdcd8; --dampad: #63656d;
   --sida: max(4vw, 16px); --huvud: 72px;
@@ -36,20 +36,25 @@ small { color: var(--dampad); font-size: 13px; }
 .bricka { position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--foder); color: var(--black); font-size: 12px; line-height: 18px; text-align: center; font-weight: 600; }
 .flikrad { display: none; }
 
-/* Startsidans märkesväljare */
-.slaget { background: var(--black); color: #fff; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: min(760px, calc(100svh - var(--huvud))); }
-.valjare { padding: clamp(32px, 4vw, 56px) 0 clamp(32px, 4vw, 56px) var(--sida); display: flex; flex-direction: column; justify-content: center; gap: 28px; z-index: 1; }
-.valjare h1 { font-size: 20px; font-family: inherit; color: #b9bcc6; letter-spacing: 0; }
-.valjare li button { font-family: var(--rubrik); font-size: clamp(24px, 2.7vw, 40px); line-height: 1.24; color: #8b8f9b; transition: color .2s, translate .25s; text-align: left; }
-.valjare li button:hover { color: #fff; } .valjare li button[aria-pressed="true"] { color: var(--foder); translate: 14px 0; }
-.valjare .dampad { color: #a4a7b2; } .handling { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
-.kavaj { position: relative; overflow: hidden; background: linear-gradient(#cbdcf6, #a9c1e8); }
-.kavaj > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.innehall { position: absolute; inset: 3% 24% auto; animation: in .5s cubic-bezier(.2, .8, .2, 1); }
-.innehall img { width: 100%; aspect-ratio: 1; object-fit: contain; mix-blend-mode: multiply; }
-@keyframes in { from { translate: 0 50px; opacity: 0; } }
-.lapp { position: absolute; right: var(--sida); bottom: 32px; width: 220px; padding: 16px 18px; background: #fff; color: var(--black); text-decoration: none; display: grid; font-size: 15px; line-height: 1.4; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%); }
-.lapp .pris { margin-top: 6px; font-weight: 600; }
+/* Hero: ett märke per vy */
+.dold { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ton0 { background: #bfd3f2; } .ton1 { background: #e6e3dc; } .ton2 { background: #ead3cf; } .ton3 { background: #d3dccb; } .ton4 { background: #d8d2e8; }
+.bana { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; } .bana::-webkit-scrollbar { display: none; }
+.vy { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; height: clamp(520px, calc(100svh - var(--huvud) - 130px), 820px); padding: clamp(24px, 4vw, 60px) var(--sida); display: grid; grid-template: "namn vara" 1fr "info vara" auto / minmax(0, 1fr) minmax(0, 1fr); gap: 0 3vw; }
+.vy h2 { grid-area: namn; align-self: center; font-size: min(calc(47vw / (var(--tecken) * .56)), 12vw); line-height: .95; letter-spacing: -.03em; white-space: nowrap; }
+.vara { grid-area: vara; position: relative; min-height: 0; }
+.vara img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.info { grid-area: info; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; } .info > a:first-child { display: grid; text-decoration: none; max-width: 300px; } .info > .knapp { order: -1; }
+.heronav { display: flex; align-items: center; gap: 24px; padding: 6px var(--sida); border-bottom: 1px solid var(--linje); }
+.heroflikar { position: relative; flex: 1; display: flex; gap: clamp(20px, 2.4vw, 40px); overflow-x: auto; scrollbar-width: none; } .heroflikar::-webkit-scrollbar { display: none; }
+.heroflikar button { flex: none; min-height: 52px; color: var(--dampad); border-bottom: 2px solid transparent; } .heroflikar button[aria-pressed="true"] { color: var(--black); border-color: var(--black); }
+.pilar { display: flex; } .pilar :disabled { opacity: .3; } .bak { rotate: 180deg; }
+
+.markesrutor { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.markesrutor a { aspect-ratio: 4 / 5; padding: clamp(14px, 1.6vw, 26px); display: flex; flex-direction: column; text-decoration: none; overflow: hidden; }
+.markesrutor h3 { font: 400 clamp(21px, 2.3vw, 36px)/1.1 var(--rubrik); } .markesrutor span { margin-top: 4px; font-size: 14px; color: #44464e; }
+.markesrutor img { flex: 1 1 0; height: 0; min-height: 0; width: 100%; object-fit: contain; mix-blend-mode: multiply; padding-top: 10px; transition: scale .4s cubic-bezier(.2, .8, .2, 1); }
+.markesrutor + .mitten { margin-top: 32px; }
 
 /* Ytor och kort */
 .yta { padding: clamp(40px, 5.5vw, 84px) var(--sida); max-width: 1680px; margin: auto; }
@@ -69,19 +74,14 @@ small { color: var(--dampad); font-size: 13px; }
 .storlekar { color: var(--dampad); font-size: 13px; white-space: pre-wrap; margin-top: 4px; }
 .spara { width: 44px; height: 44px; display: grid; place-items: center; } .kort .spara { position: absolute; top: 4px; right: 4px; }
 .spara[aria-pressed="true"] path { fill: var(--black); }
-@media (hover: hover) { .kort a:hover .andra { opacity: 1; } .kort a:hover img:not(.andra, :only-child) { opacity: 0; } }
+@media (hover: hover) { .kategorier a:hover { background: var(--foder); } .markesrutor a:hover img { scale: 1.06; }
+  .kort a:hover .andra { opacity: 1; } .kort a:hover img:not(.andra, :only-child) { opacity: 0; } }
 
 .kategorier { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
 .kategorier a { background: var(--ruta); text-decoration: none; display: grid; align-content: space-between; padding: 16px; transition: background .25s; }
 .kategorier a:first-child { grid-column: span 2; } .kategorier a:first-child img { width: 39%; }
-.kategorier a:hover { background: var(--foder); }
 .kategorier img { width: 78%; margin: 4% auto 14px; aspect-ratio: 1; object-fit: contain; mix-blend-mode: multiply; }
 .kategorier span { font-family: var(--rubrik); font-size: 20px; } .kategorier small { font-family: var(--brod); }
-
-.markesvagg { background: var(--foder); padding: clamp(48px, 6vw, 96px) var(--sida); }
-.markesvagg h2 { font: 500 18px var(--brod); margin-bottom: 20px; }
-.markesvagg p { font-family: var(--rubrik); font-size: clamp(25px, 3.6vw, 54px); line-height: 1.25; display: flex; flex-wrap: wrap; gap: 0 .8em; }
-.markesvagg a { text-decoration: none; transition: opacity .2s; } .markesvagg p:hover a:not(:hover) { opacity: .4; }
 
 footer { background: var(--black); color: #d5d7de; padding: 56px var(--sida); display: grid; grid-template-columns: 1fr 1fr 1.300fr; gap: 40px; }
 footer .logga { height: 30px; color: #fff; } footer ul { columns: 2; } footer li a { display: block; padding: 5px 0; text-decoration: none; } footer p { margin-bottom: 10px; }
@@ -151,11 +151,11 @@ dl { display: grid; grid-template-columns: 1fr auto; gap: 10px 16px; max-width: 
   .flikrad { position: fixed; inset: auto 0 0; z-index: 20; background: #fff; border-top: 1px solid var(--linje); display: grid; grid-template-columns: repeat(5, 1fr); padding-bottom: env(safe-area-inset-bottom, 0px); }
   .flikrad > * { position: relative; height: 63px; display: grid; justify-items: center; align-content: center; gap: 3px; font-size: 13px; text-decoration: none; color: #54565e; }
   .flikrad [aria-current] { color: var(--black); font-weight: 600; } .flikrad .bricka { left: calc(50% + 6px); right: auto; }
-  .slaget { grid-template-columns: minmax(0, 1fr); min-height: 0; } .kavaj { order: -1; aspect-ratio: 10 / 9; }
-  .valjare { padding: 20px 0 32px; gap: 18px; } .valjare > :not(ul) { margin-inline: var(--sida); } .valjare h1 { font-size: 18px; }
-  .valjare ul { display: flex; gap: 24px; overflow-x: auto; padding: 0 var(--sida) 4px; scrollbar-width: none; } .valjare li { flex: none; } .valjare li button { font-size: 28px; min-height: 48px; }
-  .valjare li button[aria-pressed="true"] { translate: 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 8px; }
-  .handling .knapp { width: 100%; } .innehall { inset: 2% 25% auto; } .lapp { width: auto; max-width: 60%; right: 16px; bottom: 14px; padding: 10px 26px 10px 14px; font-size: 14px; }
+  .vy { height: clamp(430px, calc(100svh - var(--huvud) - 190px), 620px); padding: 22px var(--sida) 18px; grid-template: "namn" auto "vara" minmax(0, 1fr) "info" auto / minmax(0, 1fr); }
+  .vy h2 { font-size: min(calc(92vw / (var(--tecken) * .56)), 25vw); }
+  .info { gap: 12px; } .info > a:first-child { width: 100%; max-width: none; display: flex; justify-content: space-between; gap: 16px; } .info .pris { flex: none; } .info > .knapp { order: 0; width: 100%; }
+  .pilar { display: none; } .heronav { padding-right: 0; }
+  .markesrutor { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .skena { grid-auto-columns: 44vw; } .rutnat { gap: 32px 10px; } .kategorier { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .kategorier small { display: block; }
   .rulla { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--sida) * -1); padding-inline: var(--sida); scrollbar-width: none; } .rulla > * { flex: none; }
   .listning { grid-template-columns: minmax(0, 1fr); padding-top: 20px; } .listning > aside { display: none; } .filterknapp { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; } .listrad { gap: 12px; } .listrad select { max-width: 42%; }

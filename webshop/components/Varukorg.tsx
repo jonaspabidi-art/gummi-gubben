@@ -1,15 +1,15 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { andraAntal, useVaska } from "@/lib/lagring";
+import { andraAntal, useVarukorg } from "@/lib/lagring";
 import { kr } from "@/lib/pris";
 import Bild from "./Bild";
 
-export default function Vaska({ oppen, saljare }: { oppen: boolean; saljare: string }) {
-  const rader = useVaska();
+export default function Varukorg({ oppen, saljare }: { oppen: boolean; saljare: string }) {
+  const rader = useVarukorg();
   const [fel, setFel] = useState("");
   const [laddar, setLaddar] = useState(false);
-  if (!rader.length) return <><p>Väskan är tom.</p><Link className="knapp" href="/sortiment">Se sortimentet</Link></>;
+  if (!rader.length) return <><p>Varukorgen är tom.</p><Link className="knapp" href="/sortiment">Se sortimentet</Link></>;
 
   async function betala() {
     setLaddar(true);
