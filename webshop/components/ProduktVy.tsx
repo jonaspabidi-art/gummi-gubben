@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { lank, pris, rabatt, type Produkt } from "@/lib/katalog";
 import { laggTill, visaPanel } from "@/lib/lagring";
 import { kr } from "@/lib/pris";
@@ -23,13 +23,14 @@ export default function ProduktVy({ p, fler, saljare }: Props) {
   const enda = p.varianter.length === 1 && p.varianter[0].iLager ? p.varianter[0].id : "";
   const [id, setId] = useState(enda);
   const [saknas, setSaknas] = useState(false);
+  const storlekar = useRef<HTMLFieldSetElement>(null);
   const vald = p.varianter.find((v) => v.id === id);
   const finns = p.varianter.some((v) => v.iLager);
   const av = rabatt(p);
   const rader = punkter(p.beskrivning ?? "");
 
   function lagg() {
-    if (!vald) return setSaknas(true);
+    if (!vald) { setSaknas(true); storlekar.current?.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
     laggTill({ id, namn: p.kort, marke: p.marke, storlek: vald.namn, ore: vald.ore, slug: p.slug, bild: p.bilder[0] });
     visaPanel("varukorg");
   }
@@ -48,7 +49,7 @@ export default function ProduktVy({ p, fler, saljare }: Props) {
           <h1>{p.kort}</h1>
           <p className="pris stor">{kr(vald?.ore ?? pris(p))}</p>
           {av > 0 && <p className="dampad">Butikspris {kr(p.butiksprisOre)}, du betalar {av} % mindre</p>}
-          <fieldset aria-invalid={saknas}>
+          <fieldset ref={storlekar} aria-invalid={saknas}>
             <legend>{saknas ? "Välj en storlek först" : "Storlek"}</legend>
             {p.varianter.map((v) => (
               <button key={v.id} type="button" disabled={!v.iLager} aria-pressed={v.id === id} onClick={() => { setId(v.id); setSaknas(false); }}>{v.namn}</button>
