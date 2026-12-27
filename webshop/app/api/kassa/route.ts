@@ -8,7 +8,7 @@ export async function POST(request: Request) {
   const rader = (await request.json().catch(() => null))?.rader;
   const giltig =
     Array.isArray(rader) && rader.length > 0 && rader.length <= 50 &&
-    rader.every((r) => /^gid:\/\/shopify\/ProductVariant\/\d+$/.test(r?.id) && Number.isInteger(r.antal) && r.antal >= 1 && r.antal <= 10);
+    rader.every((r) => /^\d+$/.test(r?.id) && Number.isInteger(r.antal) && r.antal >= 1 && r.antal <= 10);
   if (!giltig) return fel("Varukorgen är ogiltig.", 400);
   try {
     const url = await skapaKassa(rader);

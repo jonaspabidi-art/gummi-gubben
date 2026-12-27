@@ -1,9 +1,9 @@
 export const shop = {
-  namn: "Garderob", // arbetsnamn
+  namn: "Lapell",
   /** Sätts till true när Haiendo har godkänt kopplingen och varornas äkthet är styrkt. */
   kassaOppen: false,
   /** Märker varje order i Haiendos Shopify, så att månadsrapporten hittar rätt köp. Ändra inte efter öppning. */
-  kanal: "Garderob",
+  kanal: "Lapell",
   shopify: { doman: "haiendo.myshopify.com", version: "2026-10" },
   saljare: {
     bolag: "Haiendo AB",

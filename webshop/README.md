@@ -1,4 +1,4 @@
-# Webshop
+# Lapell
 
 Fristående butik som säljer Haiendo AB:s varor. Körs med `npm install && npm run dev` i den här mappen. Sätt rotmappen till `webshop` vid driftsättning.
 
@@ -8,5 +8,5 @@ Fristående butik som säljer Haiendo AB:s varor. Körs med `npm install && npm 
 
 ## Innan butiken öppnar
 1. Haiendo godkänner kopplingen och kan styrka varornas äkthet.
-2. Sätt namn, `kanal` och org.nr i `lib/shop.ts`.
+2. Sätt org.nr i `lib/shop.ts`.
 3. Sätt `kassaOppen: true`.

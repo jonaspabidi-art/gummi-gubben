@@ -1,17 +1,6 @@
 import "server-only";
+import type { Produkt } from "./katalog";
 import { shop } from "./shop";
-
-export type Variant = { id: string; namn: string; ore: number; iLager: boolean };
-export type Produkt = {
-  slug: string;
-  namn: string;
-  marke: string;
-  kategori: string;
-  bilder: string[];
-  butiksprisOre: number;
-  varianter: Variant[];
-  beskrivning: string;
-};
 
 type RaVariant = { id: string; title: string; availableForSale: boolean; price: { amount: string }; compareAtPrice: { amount: string } | null };
 type RaProdukt = {
@@ -67,20 +56,22 @@ const ore = (belopp: string) => Math.round(Number(belopp) * 100);
 
 function tolka(p: RaProdukt): Produkt {
   const titel = p.title.replace(/\s+/g, " ").trim().replace(/^Dsuared/, "Dsquared");
+  const marke = MARKEN.find((m) => titel.toLowerCase().startsWith(m.toLowerCase()));
   return {
     slug: p.handle,
     namn: titel,
-    marke: (MARKEN.find((m) => titel.toLowerCase().startsWith(m.toLowerCase())) ?? "Övriga").replace("Christian Dior", "Dior"),
+    kort: (marke && titel.slice(marke.length).trim()) || titel,
+    marke: marke === "Christian Dior" ? "Dior" : (marke ?? "Övriga"),
     kategori: TYPER[p.productType] ?? ORD.find(([r]) => r.test(titel))?.[1] ?? "Övrigt",
     bilder: p.images.nodes.map((b) => b.url),
     butiksprisOre: Math.max(0, ...p.variants.nodes.map((v) => ore(v.compareAtPrice?.amount ?? "0"))),
     varianter: p.variants.nodes.map((v) => ({
-      id: v.id,
+      id: v.id.split("/").pop()!,
       namn: v.title === "Default Title" ? "One size" : v.title,
       ore: ore(v.price.amount),
       iLager: v.availableForSale,
     })),
-    beskrivning: p.description ?? "",
+    beskrivning: p.description,
   };
 }
 
@@ -97,7 +88,7 @@ export async function hamtaProdukter(): Promise<Produkt[]> {
   let efter: string | null = null;
   do {
     const data: { products: { pageInfo: { hasNextPage: boolean; endCursor: string }; nodes: RaProdukt[] } } = await storefront(
-      `query($efter:String) @inContext(country:SE){products(first:250,after:$efter,query:"available_for_sale:true",sortKey:CREATED_AT,reverse:true){pageInfo{hasNextPage endCursor} nodes{${FALT(1)}}}}`,
+      `query($efter:String) @inContext(country:SE){products(first:250,after:$efter,query:"available_for_sale:true",sortKey:CREATED_AT,reverse:true){pageInfo{hasNextPage endCursor} nodes{${FALT(2)}}}}`,
       { efter },
       { next: { revalidate: 300 } },
     );
@@ -124,7 +115,7 @@ export async function skapaKassa(rader: { id: string; antal: number }[]) {
     `mutation($input:CartInput!) @inContext(country:SE,language:SV){cartCreate(input:$input){cart{checkoutUrl lines(first:50){nodes{quantity}}} userErrors{message}}}`,
     {
       input: {
-        lines: rader.map((r) => ({ merchandiseId: r.id, quantity: r.antal })),
+        lines: rader.map((r) => ({ merchandiseId: `gid://shopify/ProductVariant/${r.id}`, quantity: r.antal })),
         attributes: [{ key: "Kanal", value: shop.kanal }],
         buyerIdentity: { countryCode: "SE" },
       },
