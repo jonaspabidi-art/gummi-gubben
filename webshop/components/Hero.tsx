@@ -30,7 +30,7 @@ export default function Hero({ skyltar }: { skyltar: Skylt[] }) {
       <h1 className="dold">Lyxmärken i lager</h1>
       <div className="bana" ref={bana} onScroll={folj}>
         {skyltar.map((s, j) => (
-          <article key={s.namn} className={`vy ton${j % 5}`} style={{ "--tecken": Math.max(5, s.namn.length) } as CSSProperties} inert={i !== j}>
+          <article key={s.namn} className="vy" style={{ "--tecken": Math.max(5, s.namn.length) } as CSSProperties} inert={i !== j}>
             <h2>{s.namn}</h2>
             <Link className="vara" href={`/produkt/${s.p.slug}`} aria-label={s.p.namn}>
               <Bild url={s.p.bilder[0]} bredd={800} direkt={Math.abs(i - j) < 2} />

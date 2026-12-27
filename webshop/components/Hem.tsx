@@ -16,8 +16,8 @@ export default function Hem({ produkter }: { produkter: Produkt[] }) {
   const tagna = new Set<Produkt>();
   const skylta = (steg: number): Skylt[] =>
     marken.slice(0, 8).map((m, i) => {
-      const egna = produkter.filter((p) => p.marke === m.namn && !tagna.has(p));
-      const p = egna.find((q) => q.kategori === SKYLT[(i + steg) % SKYLT.length]) ?? egna[0] ?? forstaFran(m.namn);
+      const egna = produkter.filter((p) => p.marke === m.namn && !tagna.has(p) && !shop.ejSkyltbild.includes(p.slug));
+      const p = (steg === 1 && egna.find((q) => q.slug === shop.rutbild[m.namn])) || (egna.find((q) => q.kategori === SKYLT[(i + steg) % SKYLT.length]) ?? egna[0] ?? forstaFran(m.namn));
       tagna.add(p);
       return { ...m, p };
     });
@@ -39,8 +39,8 @@ export default function Hem({ produkter }: { produkter: Produkt[] }) {
       <section className="yta">
         <h2>Handla efter märke</h2>
         <div className="markesrutor">
-          {rutor.map((m, i) => (
-            <Link key={m.namn} className={`ton${(i + 2) % 5}`} href={lank({ marke: [m.namn] })}>
+          {rutor.map((m) => (
+            <Link key={m.namn} href={lank({ marke: [m.namn] })}>
               <h3>{m.namn}</h3>
               <span>{m.antal} varor</span>
               <Bild url={m.p.bilder[0]} bredd={420} />

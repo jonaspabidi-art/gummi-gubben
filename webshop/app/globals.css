@@ -1,4 +1,4 @@
-/* Bläck och isblått bär butiken. Märkena får egna dova toner. */
+/* Bläck, vitt och ljusgrått. Isblått är den enda färgen. */
 :root {
   --black: #17181c; --foder: #bfd3f2; --ruta: #f2f2f0; --linje: #dcdcd8; --dampad: #63656d;
   --sida: max(4vw, 16px); --huvud: 72px;
@@ -39,8 +39,8 @@ small { color: var(--dampad); font-size: 13px; }
 
 /* Hero: ett märke per vy */
 .dold { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.ton0 { background: #bfd3f2; } .ton1 { background: #e6e3dc; } .ton2 { background: #ead3cf; } .ton3 { background: #d3dccb; } .ton4 { background: #d8d2e8; }
 .bana { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; } .bana::-webkit-scrollbar { display: none; }
+.bana { background: var(--foder); }
 .vy { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; height: clamp(520px, calc(100svh - var(--huvud) - 130px), 820px); padding: clamp(24px, 4vw, 60px) var(--sida); display: grid; grid-template: "namn vara" 1fr "info vara" auto / minmax(0, 1fr) minmax(0, 1fr); gap: 0 3vw; }
 .vy h2 { grid-area: namn; align-self: center; font-size: min(calc(47vw / (var(--tecken) * .56)), 12vw); line-height: .95; letter-spacing: -.03em; white-space: nowrap; }
 .vara { grid-area: vara; position: relative; min-height: 0; }
@@ -52,7 +52,7 @@ small { color: var(--dampad); font-size: 13px; }
 .pilar { display: flex; } .pilar :disabled { opacity: .3; } .bak { rotate: 180deg; }
 
 .markesrutor { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-.markesrutor a { aspect-ratio: 4 / 5; padding: clamp(14px, 1.6vw, 26px); display: flex; flex-direction: column; text-decoration: none; overflow: hidden; }
+.markesrutor a { background: var(--ruta); transition: background .25s; aspect-ratio: 4 / 5; padding: clamp(14px, 1.6vw, 26px); display: flex; flex-direction: column; text-decoration: none; overflow: hidden; }
 .markesrutor h3 { font: 400 clamp(21px, 2.3vw, 36px)/1.1 var(--rubrik); } .markesrutor span { margin-top: 4px; font-size: 14px; color: #44464e; }
 .markesrutor img { flex: 1 1 0; height: 0; min-height: 0; width: 100%; object-fit: contain; mix-blend-mode: multiply; padding-top: 10px; transition: scale .4s cubic-bezier(.2, .8, .2, 1); }
 .markesrutor + .mitten { margin-top: 32px; }
@@ -75,7 +75,7 @@ small { color: var(--dampad); font-size: 13px; }
 .storlekar { color: var(--dampad); font-size: 13px; white-space: pre-wrap; margin-top: 4px; }
 .spara { width: 44px; height: 44px; display: grid; place-items: center; } .kort .spara { position: absolute; top: 4px; right: 4px; }
 .spara[aria-pressed="true"] path { fill: var(--black); }
-@media (hover: hover) { .kategorier a:hover { background: var(--foder); } .markesrutor a:hover img { scale: 1.06; }
+@media (hover: hover) { .kategorier a:hover, .markesrutor a:hover { background: var(--foder); } .markesrutor a:hover img { scale: 1.06; }
   .kort a:hover .andra { opacity: 1; } .kort a:hover img:not(.andra, :only-child) { opacity: 0; } }
 
 .kategorier { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
