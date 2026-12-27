@@ -13,7 +13,7 @@ export const shop = {
   shopify: { doman: "haiendo.myshopify.com", version: "2026-10" },
   saljare: {
     bolag: "Haiendo AB",
-    orgnr: "", // fyll i
+    orgnr: "559230-4868",
     adress: "Box 167, 201 21 Malmö",
     epost: "store@haiendo-shop.com",
   },
