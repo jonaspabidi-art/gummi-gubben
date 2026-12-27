@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Hanken_Grotesk, Tenor_Sans } from "next/font/google";
 import Fot from "@/components/Fot";
 import Huvud from "@/components/Huvud";
-import { rakna } from "@/lib/katalog";
+import { framhav, rakna } from "@/lib/katalog";
 import { shop } from "@/lib/shop";
 import { hamtaProdukter } from "@/lib/shopify";
 import "./globals.css";
@@ -23,7 +23,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="sv" className={`${rubrik.variable} ${brod.variable}`}>
       <body>
         {!shop.kassaOppen && <p className="notis">Förhandsvisning. Kassan är inte öppen än.</p>}
-        <Huvud marken={rakna(produkter, "marke")} kategorier={kategorier} kassaOppen={shop.kassaOppen} saljare={shop.saljare.bolag} />
+        <Huvud marken={framhav(rakna(produkter, "marke"), shop.framhavda)} kategorier={kategorier} kassaOppen={shop.kassaOppen} saljare={shop.saljare.bolag} />
         <main>{children}</main>
         <Fot kategorier={kategorier} />
       </body>

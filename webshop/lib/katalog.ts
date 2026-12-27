@@ -28,6 +28,12 @@ export function rakna(produkter: Produkt[], falt: "marke" | "kategori"): Antal[]
   return [...m].map(([namn, antal]) => ({ namn, antal })).sort((a, b) => b.antal - a.antal);
 }
 
+/** Utvalda märken först, i given ordning. Resten behåller sin ordning. */
+export const framhav = (marken: Antal[], forst: string[]) => [
+  ...forst.flatMap((namn) => marken.find((m) => m.namn === namn) ?? []),
+  ...marken.filter((m) => !forst.includes(m.namn)),
+];
+
 export const alfabetiskt = (a: Antal, b: Antal) => a.namn.localeCompare(b.namn, "sv");
 
 const BOKSTAV = ["XXS", "XS", "S", "M", "L", "XL", "XXL", "XXXL"];

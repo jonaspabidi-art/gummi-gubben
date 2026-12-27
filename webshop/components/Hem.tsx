@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { lank, rabatt, rakna, type Produkt } from "@/lib/katalog";
+import { framhav, lank, rabatt, rakna, type Produkt } from "@/lib/katalog";
+import { shop } from "@/lib/shop";
 import AllaMarken from "./AllaMarken";
 import Bild from "./Bild";
 import Ikon from "./Ikon";
@@ -7,7 +8,7 @@ import Kort from "./Kort";
 import Hero, { type Skylt } from "./Hero";
 
 export default function Hem({ produkter }: { produkter: Produkt[] }) {
-  const marken = rakna(produkter, "marke").filter((m) => m.namn !== "Övriga");
+  const marken = framhav(rakna(produkter, "marke"), shop.framhavda).filter((m) => m.namn !== "Övriga");
   const kategorier = rakna(produkter, "kategori").filter((k) => k.namn !== "Övrigt");
   const forsta = (kategori: string) => produkter.find((p) => p.kategori === kategori)!;
   // Skyltvaran byter kategori från märke till märke, så att bredden syns.
