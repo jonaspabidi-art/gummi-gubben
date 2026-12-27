@@ -7,6 +7,7 @@ import { kr } from "@/lib/pris";
 import Bild from "./Bild";
 import Kort from "./Kort";
 import Spara from "./Spara";
+import Tillbaka from "./Tillbaka";
 
 /** Haiendos texter är punktlistor i löptext: "- Leather- Made in Italy". */
 const punkter = (text: string) =>
@@ -35,6 +36,11 @@ export default function ProduktVy({ p, fler, saljare }: Props) {
 
   return (
     <>
+      <nav className="smulor" aria-label="Du är här">
+        <Tillbaka klass="bakat" annars={lank({ marke: [p.marke] })}>Tillbaka</Tillbaka>
+        <Link href={lank({ marke: [p.marke] })}>{p.marke}</Link>
+        <Link href={lank({ marke: [p.marke], kategori: p.kategori })}>{p.kategori} från {p.marke}</Link>
+      </nav>
       <section className="produkt">
         <div className="galleri">{p.bilder.map((b, i) => <div className="ruta" key={b}><Bild url={b} alt={i ? "" : p.namn} bredd={900} direkt={!i} /></div>)}</div>
         <div className="kop">

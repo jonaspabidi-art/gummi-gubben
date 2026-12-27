@@ -10,12 +10,14 @@ import Kort from "./Kort";
 import Panel from "./Panel";
 
 const STEG = 36;
+/** Så att listan är lika lång när man går tillbaka från en produkt. */
+let senast = { fraga: "", antal: STEG };
 
 export default function Sortiment({ produkter }: { produkter: Produkt[] }) {
   const fraga = useSearchParams().toString();
   const val = lasVal(new URLSearchParams(fraga));
   // Antalet visade nollställs när filtret ändras.
-  const [visa, setVisa] = useState({ fraga, antal: STEG });
+  const [visa, setVisa] = useState(senast);
   const antal = visa.fraga === fraga ? visa.antal : STEG;
 
   const satt = (ny: Partial<Val>) => bytAdress(lank({ ...val, ...ny }));
@@ -63,7 +65,7 @@ export default function Sortiment({ produkter }: { produkter: Produkt[] }) {
           <div className="rutnat">{traffar.slice(0, antal).map((p) => <Kort key={p.slug} p={p} />)}</div>
           {!traffar.length && <p>Inget matchar just nu. Ta bort ett filter för att se fler varor.</p>}
           {traffar.length > antal && (
-            <button className="knapp mitten" onClick={() => setVisa({ fraga, antal: antal + STEG })}>Visa fler ({traffar.length - antal} kvar)</button>
+            <button className="knapp mitten" onClick={() => setVisa((senast = { fraga, antal: antal + STEG }))}>Visa fler ({traffar.length - antal} kvar)</button>
           )}
         </div>
       </div>

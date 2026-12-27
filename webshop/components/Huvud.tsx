@@ -7,6 +7,7 @@ import Ikon from "./Ikon";
 import { Logga } from "./Logga";
 import Marken from "./Marken";
 import Panel from "./Panel";
+import Tillbaka, { FoljStig } from "./Tillbaka";
 import Sok from "./Sok";
 import Varukorg from "./Varukorg";
 
@@ -20,7 +21,9 @@ export default function Huvud({ marken, kategorier, kassaOppen, saljare }: Props
   return (
     <>
       <header className="huvud">
-        <Link href="/" className="hemlank"><Logga /></Link>
+        <FoljStig />
+        {vag !== "/" && <Tillbaka klass="ikonknapp bakat" annars={vag.startsWith("/produkt/") ? "/sortiment" : "/"} />}
+        <Link href="/" className="hemlank" aria-label="Till startsidan"><Logga /></Link>
         <nav aria-label="Huvudmeny">
           <button onClick={() => visaPanel("marken")}>Märken</button>
           {kategorier.slice(0, 5).map((k) => <Link key={k.namn} href={lank({ kategori: k.namn })}>{k.namn}</Link>)}
